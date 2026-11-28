@@ -5,11 +5,14 @@ class ApiCacheSession {
   ApiCacheSession._();
 
   static final _random = Random.secure();
+  /// Identifier generated once for the current app process.
   static final String appSessionId = _newId();
   static String? _loginSessionId;
 
+  /// Identifier of the current login session, if one has started.
   static String? get loginSessionId => _loginSessionId;
 
+  /// Replaces the login session identifier after a successful login.
   static void startLoginSession() {
     _loginSessionId = _newId();
   }

@@ -27,6 +27,8 @@ TTL có thể khai báo bằng `ttlSeconds`, `ttlMinutes` hoặc `ttlHours`. N�
 
 `paths` khớp với phần path của URL, không tính query parameter. `paths: ["*"]` là rule dự phòng cho mọi GET. Nếu cả rule wildcard và rule path cụ thể cùng khớp, rule path cụ thể được chọn.
 
+Mặc định chỉ GET được cache. Với API chỉ đọc nhưng dùng method khác, ví dụ `POST` tìm kiếm có body JSON, thêm `allowNonGet: true` (hoặc `allow_non_get`) vào rule có path cụ thể. Cache key của request này gồm cả method và request body. Rule wildcard không bao giờ áp dụng cho request khác GET; các request này không kích hoạt vô hiệu hóa theo quan hệ và entry của chúng không được làm mới trong nền: khi đã bị đánh dấu cũ, request kế tiếp sẽ gọi mạng.
+
 ## Luồng request
 
 ```mermaid
@@ -62,6 +64,8 @@ API dành cho app là `ApiCache` trong `lib/api_cache.dart`:
 
 ## Ví dụ và sơ đồ
 
+- [`example/`](example/README.md): app Flutter chạy được với Dio API giả, SQLite cache và giao diện Anh/Việt.
+- [`example/example.md`](example/example.md): đoạn mã tích hợp Dio ngắn gọn.
 - [`config_sample/1_cache_config_simple.json`](config_sample/1_cache_config_simple.json): rule wildcard cho mọi GET.
 - [`config_sample/2_cache_config_explicit_paths.json`](config_sample/2_cache_config_explicit_paths.json): path cụ thể, nhiều scope và quan hệ vô hiệu hóa cache.
 - [`doc/cache_graph_flow_raw_vi.txt`](doc/cache_graph_flow_raw_vi.txt): luồng chi tiết bằng tiếng Việt dạng text.

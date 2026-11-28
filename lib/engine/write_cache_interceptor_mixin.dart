@@ -5,7 +5,6 @@ mixin WriteCacheInterceptorMixin on BaseCacheInterceptorMixin {
 
   Future<void> cache(Response<dynamic> response) async {
     final options = response.requestOptions;
-    if (options.method != 'GET') return;
     final config = cacheConfigFor(options);
     if (options.extra[_cacheHitExtraKey] == true ||
         config == null ||
@@ -32,7 +31,9 @@ mixin WriteCacheInterceptorMixin on BaseCacheInterceptorMixin {
   Future<void> invalidateRelatedCaches(Response<dynamic> response) async {
     final options = response.requestOptions;
     const writeMethods = {'POST', 'PUT', 'PATCH', 'DELETE'};
+    // A cacheable non-GET request is a read, so it does not invalidate others.
     if (!writeMethods.contains(options.method.toUpperCase()) ||
+        cacheConfigFor(options) != null ||
         !cacheDatabase.isAvailable ||
         !relationshipDatabase.isAvailable) {
       return;

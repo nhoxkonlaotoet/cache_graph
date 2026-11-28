@@ -8,11 +8,16 @@ import 'model/api_cache_config.dart';
 import 'model/api_cache_relationship.dart';
 import 'api_cache_session.dart';
 
+/// Entry point for configuring and using the Dio response cache.
 class ApiCache {
+  /// Checks SQLite for a cached GET response before Dio sends the request.
   static final readCacheInterceptor = ReadCacheInterceptor();
+  /// Returns an allowed stale response after a connection or 502/503 error.
   static final staleCacheInterceptor = StaleCacheInterceptor();
+  /// Stores GET responses and invalidates related entries after writes.
   static final writeCacheInterceptor = WriteCacheInterceptor();
 
+  /// Prints a quick integration guide to the debug console.
   static void help() {
     debugPrint("------------START API CACHE HELP----------------");
     debugPrint("Below init dio network:");
@@ -42,6 +47,10 @@ class ApiCache {
     debugPrint("------------END API CACHE HELP----------------");
   }
 
+  /// Registers dynamic cache rules and optional infrastructure callbacks.
+  ///
+  /// Getter callbacks are evaluated when needed, so updated rules can be
+  /// applied without rebuilding the Dio interceptors.
   static void configure({
     bool Function()? isEnabled,
     List<ApiCacheConfig> Function()? configs,
@@ -58,15 +67,21 @@ class ApiCache {
     );
   }
 
+  /// Opens the SQLite cache database associated with [id].
+  ///
+  /// Call this after login to keep cache entries separate by account.
   static Future<Database> openDatabase({required String id}) async {
     return ApiCacheSqliteStartup().openApiCacheDatabase(id: id);
   }
 
+  /// Reloads write-to-GET invalidation relationships into the open database.
   static Future<void> updateApiCacheRelationshipsDatabase() async {
     return ApiCacheSqliteStartup().updateApiCacheRelationshipsDatabase();
   }
 
+  /// Starts a new login session for rules using [ApiCacheScope.loginSession].
   static void startLoginSession() => ApiCacheSession.startLoginSession();
 
+  /// Closes the active cache database, usually when the user logs out.
   static Future<void> closeDatabase() => ApiCacheSqliteStartup().close();
 }

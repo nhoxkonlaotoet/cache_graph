@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "appTitle": "Cache Graph demo",
+  "instructions": "Load twice to see a cache hit. Add an item, then load again to see the GET request refreshed.",
+  "loadItems": "Load items",
+  "addItem": "Add item",
+  "initialStatus": "Ready to make a request",
+  "networkStatus": "GET served by the demo API",
+  "cacheStatus": "GET served from SQLite cache",
+  "addedStatus": "POST completed. Related GET cache will be invalidated.",
+  "errorStatus": "The request failed. Check the debug console.",
+  "networkCount": "GET requests sent to API: {count}",
+  "@networkCount": {"placeholders": {"count": {"type": "int"}}},
+  "itemCount": "Items: {count}",
+  "@itemCount": {"placeholders": {"count": {"type": "int"}}},
+  "itemNumber": "Item #{id}",
+  "@itemNumber": {"placeholders": {"id": {"type": "int"}}}
+}

@@ -9,7 +9,7 @@ mixin ReadCacheInterceptorMixin on BaseCacheInterceptorMixin {
     bool trackHit = true,
   }) async {
     final config = cacheConfigFor(options);
-    if (options.method != 'GET' || config == null || !cacheDatabase.isAvailable) {
+    if (config == null || !cacheDatabase.isAvailable) {
       return null;
     }
 

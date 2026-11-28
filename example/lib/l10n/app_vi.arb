@@ -1,0 +1,18 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Ví dụ Cache Graph",
+  "instructions": "Tải hai lần để thấy cache hit. Thêm một mục, rồi tải lại để thấy GET lấy dữ liệu mới.",
+  "loadItems": "Tải danh sách",
+  "addItem": "Thêm mục",
+  "initialStatus": "Sẵn sàng gửi request",
+  "networkStatus": "GET lấy từ API giả",
+  "cacheStatus": "GET lấy từ SQLite cache",
+  "addedStatus": "POST hoàn tất. Cache GET liên quan sẽ bị vô hiệu hóa.",
+  "errorStatus": "Request thất bại. Xem debug console.",
+  "networkCount": "Số GET gửi đến API: {count}",
+  "@networkCount": {"placeholders": {"count": {"type": "int"}}},
+  "itemCount": "Số mục: {count}",
+  "@itemCount": {"placeholders": {"count": {"type": "int"}}},
+  "itemNumber": "Mục #{id}",
+  "@itemNumber": {"placeholders": {"id": {"type": "int"}}}
+}

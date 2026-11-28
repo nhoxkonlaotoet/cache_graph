@@ -27,6 +27,8 @@ TTL can be supplied as `ttlSeconds`, `ttlMinutes`, or `ttlHours`. If more than o
 
 `paths` matches the request URL path, without query parameters. `paths: ["*"]` is a fallback rule for every GET path. If both wildcard and explicit rules match, the explicit rule wins.
 
+Only GET requests are cached by default. For a read-only endpoint that uses another method, such as a `POST` search with a JSON body, add `allowNonGet: true` (or `allow_non_get`) to an explicit-path rule. Its cache key also includes the method and request body. The wildcard rule never applies to non-GET requests, these requests do not trigger relationship invalidation, and their entries are not refreshed in the background: once stale, the next request goes to the network.
+
 ## Request flow
 
 ```mermaid
@@ -62,6 +64,8 @@ The app-facing API is `ApiCache` in `lib/api_cache.dart`:
 
 ## Examples and diagrams
 
+- [`example/`](example/README.md): runnable Flutter app with an in-memory Dio API, SQLite cache, and English/Vietnamese UI.
+- [`example/example.md`](example/example.md): shorter Dio integration snippet.
 - [`config_sample/1_cache_config_simple.json`](config_sample/1_cache_config_simple.json): a wildcard rule for all GET paths.
 - [`config_sample/2_cache_config_explicit_paths.json`](config_sample/2_cache_config_explicit_paths.json): explicit paths, different scopes, and invalidation relationships.
 - [`doc/cache_graph_flow_raw_en.txt`](doc/cache_graph_flow_raw_en.txt): detailed English text flow.
