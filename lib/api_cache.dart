@@ -51,6 +51,10 @@ class ApiCache {
   ///
   /// Getter callbacks are evaluated when needed, so updated rules can be
   /// applied without rebuilding the Dio interceptors.
+  ///
+  /// [encryptionKey] returns a 32-byte key to store response bodies with
+  /// AES-256-GCM, or null to store them as plain text. Entries written in the
+  /// other mode (or with another key) are treated as cache misses.
   static void configure({
     bool Function()? isEnabled,
     List<ApiCacheConfig> Function()? configs,
@@ -59,11 +63,12 @@ class ApiCache {
     Future<void> Function(Uri)? reFetch,
     Future<void> Function(dynamic e, StackTrace stack)? logError,
     Future<void> Function(List<Map<String, Object?>> stats)? logCacheStats,
+    List<int>? Function()? encryptionKey,
   }) {
     ApiCacheDelegate.configure(
       isEnabled: isEnabled, configs: configs, relationships: relationships,
       clearBefore: clearBefore, reFetch: reFetch, logError: logError,
-      logCacheStats: logCacheStats,
+      logCacheStats: logCacheStats, encryptionKey: encryptionKey,
     );
   }
 

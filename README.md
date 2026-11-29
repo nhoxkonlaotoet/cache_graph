@@ -27,6 +27,8 @@ TTL can be supplied as `ttlSeconds`, `ttlMinutes`, or `ttlHours`. If more than o
 
 `paths` matches the request URL path, without query parameters. `paths: ["*"]` is a fallback rule for every GET path. If both wildcard and explicit rules match, the explicit rule wins.
 
+Response bodies can be encrypted at rest with AES-256-GCM: pass `encryptionKey: () => key` (32 bytes, for example generated once and kept in the platform keystore) to `ApiCache.configure`. Entries written without the key, or with another key, are treated as cache misses and replaced on the next response. Paths, dates and flags stay readable, only the body is encrypted.
+
 Only GET requests are cached by default. For a read-only endpoint that uses another method, such as a `POST` search with a JSON body, add `allowNonGet: true` (or `allow_non_get`) to an explicit-path rule. Its cache key also includes the method and request body. The wildcard rule never applies to non-GET requests, these requests do not trigger relationship invalidation, and their entries are not refreshed in the background: once stale, the next request goes to the network.
 
 ## Request flow

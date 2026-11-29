@@ -64,6 +64,32 @@ mixin BaseCacheInterceptorMixin on Interceptor {
     }
   }
 
+  /// The configured key, or null when bodies are stored as plain text.
+  /// A key of the wrong length is ignored and reported through `logError`.
+  List<int>? encryptionKey() {
+    final key = ApiCacheDelegate.encryptionKey();
+    if (key == null) return null;
+    if (key.length == ApiCacheCipher.keyLength) return key;
+    ApiCacheDelegate.logError?.call(
+      ArgumentError('ApiCache encryptionKey must be ${ApiCacheCipher.keyLength} bytes'),
+      StackTrace.current,
+    );
+    return null;
+  }
+
+  /// Body to store: encrypted when a key is configured.
+  Future<String> encodeStoredBody(String body, String cacheKey) async {
+    final key = encryptionKey();
+    return key == null ? body : ApiCacheCipher.encrypt(body, key: key, cacheKey: cacheKey);
+  }
+
+  /// Body read back, or null when it was stored in the other mode or cannot be decrypted.
+  Future<String?> decodeStoredBody(String stored, String cacheKey) async {
+    final key = encryptionKey();
+    if (key == null) return ApiCacheCipher.isEncrypted(stored) ? null : stored;
+    return ApiCacheCipher.decrypt(stored, key: key, cacheKey: cacheKey);
+  }
+
   dynamic decodeResponseBody(String? raw) {
     if (raw == null) return null;
     try {

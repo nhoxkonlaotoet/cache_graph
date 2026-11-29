@@ -17,7 +17,7 @@ mixin ReadCacheInterceptorMixin on BaseCacheInterceptorMixin {
     final cacheKey = cacheKeyFor(options);
     final path = cachePathFor(options);
     try {
-      final responseBody = await cacheDatabase.getResponseBody(
+      final storedBody = await cacheDatabase.getResponseBody(
         cacheKey: cacheKey,
         scope: config.scope,
         staleFallback: staleFallback,
@@ -26,6 +26,7 @@ mixin ReadCacheInterceptorMixin on BaseCacheInterceptorMixin {
         loginSessionId: ApiCacheSession.loginSessionId,
         afterDate: clearDate,
       );
+      final responseBody = storedBody == null ? null : await decodeStoredBody(storedBody, cacheKey);
       if (responseBody == null) {
         hitRefreshManager.reset(path: path);
         return null;

@@ -15,6 +15,7 @@ class ApiCacheDelegate {
   static Future<void> Function(Uri)? reFetch;
   static Future<void> Function(dynamic e, StackTrace stack)? logError;
   static Future<void> Function(List<Map<String, Object?>> stats)? logCacheStats;
+  static List<int>? Function() encryptionKey = () => null;
 
   static void configure({
     bool Function()? isEnabled,
@@ -24,7 +25,9 @@ class ApiCacheDelegate {
     Future<void> Function(Uri)? reFetch,
     Future<void> Function(dynamic e, StackTrace stack)? logError,
     Future<void> Function(List<Map<String, Object?>> stats)? logCacheStats,
+    List<int>? Function()? encryptionKey,
   }) {
+    ApiCacheDelegate.encryptionKey = encryptionKey ?? ApiCacheDelegate.encryptionKey;
     ApiCacheDelegate.isEnabled = isEnabled ?? ApiCacheDelegate.isEnabled;
     ApiCacheDelegate.configs = configs ?? ApiCacheDelegate.configs;
     ApiCacheDelegate.relationships =

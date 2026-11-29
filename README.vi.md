@@ -27,6 +27,8 @@ TTL có thể khai báo bằng `ttlSeconds`, `ttlMinutes` hoặc `ttlHours`. N�
 
 `paths` khớp với phần path của URL, không tính query parameter. `paths: ["*"]` là rule dự phòng cho mọi GET. Nếu cả rule wildcard và rule path cụ thể cùng khớp, rule path cụ thể được chọn.
 
+Có thể mã hóa response body khi lưu bằng AES-256-GCM: truyền `encryptionKey: () => key` (32 byte, ví dụ sinh một lần và giữ trong keystore của hệ điều hành) vào `ApiCache.configure`. Entry ghi khi chưa có khóa hoặc bằng khóa khác được coi là cache miss và được ghi lại ở response kế tiếp. Path, ngày giờ và các cờ vẫn đọc được, chỉ phần body được mã hóa.
+
 Mặc định chỉ GET được cache. Với API chỉ đọc nhưng dùng method khác, ví dụ `POST` tìm kiếm có body JSON, thêm `allowNonGet: true` (hoặc `allow_non_get`) vào rule có path cụ thể. Cache key của request này gồm cả method và request body. Rule wildcard không bao giờ áp dụng cho request khác GET; các request này không kích hoạt vô hiệu hóa theo quan hệ và entry của chúng không được làm mới trong nền: khi đã bị đánh dấu cũ, request kế tiếp sẽ gọi mạng.
 
 ## Luồng request

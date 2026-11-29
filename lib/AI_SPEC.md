@@ -16,6 +16,7 @@ The public integration boundary is `ApiCache` in `api_cache.dart`. Application c
 
 - Only `GET` requests are cacheable, except requests matched by an explicit-path rule with `allowNonGet = true`. The `*` rule never matches non-GET requests.
 - Cache keys include the normalized path and sorted query parameters; non-GET keys append `#METHOD:<encoded body>`. Changing key construction is a compatibility change.
+- When `encryptionKey` returns a 32-byte key, `response_body` is stored as `gcm1:` + base64(nonce + ciphertext + MAC) using AES-256-GCM with the cache key as associated data (`engine/api_cache_cipher.dart`). Plain entries are misses while a key is set; encrypted entries are misses without a key or with another key. Other columns (path, dates, flags) stay in plain text.
 - A cacheable non-GET request is treated as a read: it does not trigger relationship invalidation, and its entries are skipped by background refetch.
 - `ApiCacheScope.time` requires a positive TTL. `appSession` and `loginSession` are isolated by their session identifiers.
 - Each saved entry stores `expired_date = save_time + config.ttl` (or `NULL` when TTL is absent). At read time the effective expiry is the earlier of the configured TTL boundary and the stored `expired_date`; either boundary makes the entry unavailable.

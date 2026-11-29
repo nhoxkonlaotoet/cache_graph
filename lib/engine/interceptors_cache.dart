@@ -6,6 +6,7 @@ import '../api_cache_delegate.dart';
 import '../api_cache_session.dart';
 import '../db/api_cache_response_database.dart';
 import '../db/api_cache_relationship_database.dart';
+import 'api_cache_cipher.dart';
 import 'api_cache_hit_refresh_manager.dart';
 import '../model/api_cache_config.dart';
 import 'package:flutter/foundation.dart';

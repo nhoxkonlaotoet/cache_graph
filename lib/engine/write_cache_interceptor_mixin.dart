@@ -13,10 +13,11 @@ mixin WriteCacheInterceptorMixin on BaseCacheInterceptorMixin {
     }
 
     try {
+      final cacheKey = cacheKeyFor(options);
       await cacheDatabase.saveResponse(
-        cacheKey: cacheKeyFor(options),
+        cacheKey: cacheKey,
         path: cachePathFor(options),
-        responseBody: jsonEncode(response.data),
+        responseBody: await encodeStoredBody(jsonEncode(response.data), cacheKey),
         scope: config.scope,
         allowStale: config.allowStale,
         appSessionId: ApiCacheSession.appSessionId,
